@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ano Novo CEU Rei Pelé — Celebrando 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO INSTITUCIONAL COM AS LOGOS -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <div class="logos-bar" aria-label="Logos institucionais">
+
+        <!-- Logo 1: CEU Rei Pelé -->
+        <div class="logo-card">
+          <img
+            src="img/logo ceu pele.png"
+            data-fallbacks="img/logo-ceu-pele.png,img/logo_ceu_pele.png"
+            alt="Logo CEU Rei Pelé"
+            class="logo-img"
+            onerror="tentarFallbackLogo(this)"
+          />
+          <span class="logo-label">CEU Rei Pelé</span>
+        </div>
+
+        <!-- Logo 2: Prefeitura de São Paulo / Secretaria de Educação -->
+        <div class="logo-card">
+          <img
+            src="img/logo prefeitura são paulo.png"
+            data-fallbacks="img/logo-prefeitura-sp.png,img/logo-prefeitura-sao-paulo.png,img/logo_prefeitura_sp.png"
+            alt="Logo Prefeitura de São Paulo - Secretaria de Educação"
+            class="logo-img"
+            onerror="tentarFallbackLogo(this)"
+          />
+          <span class="logo-label">Prefeitura de SP</span>
+        </div>
+
+        <!-- Logo 3: Phorte Educacional -->
+        <div class="logo-card" id="card-logo-phorte">
+          <img
+            src="img/logo_phorte.png"
+            data-fallbacks="img/logo-phorte.png,img/phorte.png,./img/logo_phorte.png"
+            alt="Logo Phorte Educacional"
+            class="logo-img"
+            id="logo-phorte-img"
+            onerror="tentarFallbackLogo(this)"
+          />
+          <span class="logo-label">Phorte Educacional</span>
+        </div>
+
+        <!-- Logo 4: AvançaTech -->
+        <div class="logo-card logo-card--dark">
+          <img
+            src="img/logo-avanca-tech-branco.png"
+            data-fallbacks="img/logo_avanca_tech_branco.png,img/logo-avancatech.png"
+            alt="Logo AvançaTech"
+            class="logo-img"
+            onerror="tentarFallbackLogo(this)"
+          />
+          <span class="logo-label">AvançaTech</span>
+        </div>
+
+      </div>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#campo-pele">Campo do CEU</a>
+        <a href="#cores-ceu">Cores do CEU</a>
+        <a href="#historia-ceu">Nossa História</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION DE ANO NOVO COM FOGOS -->
+    <section class="hero-section">
+      <canvas id="fogos-canvas" class="fogos-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <span class="badge-ano-novo">✨ Feliz Ano Novo • Celebração 2027</span>
+        <h1 class="hero-title">
+          Um Novo Ciclo de <span class="destaque-amarelo">Pertencer</span>,
+          <span class="destaque-azul">Acolher</span>,
+          <span class="destaque-verde">Acessar</span> e
+          <span class="destaque-laranja">Protagonizar</span>
+        </h1>
+        <p class="hero-subtitle">
+          O <strong>CEU Rei Pelé</strong> celebra a virada do ano levando educação, esporte, cultura,
+          tecnologia e comunidade para transformar vidas no coração da Zona Leste de São Paulo.
+        </p>
+        <div class="hero-actions">
+          <a href="#campo-pele" class="btn btn-primary">Ver no Campo</a>
+          <button type="button" id="btn-disparar-fogos" class="btn btn-secondary">🎆 Soltar Fogos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPO VERDE DE FUTEBOL COM O BONECO DANDO TCHAU -->
+    <section id="campo-pele" class="campo-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">⚽ dia de Celebração</span>
+          <h2>Celebre no Gramado do CEU</h2>
+          <p>
+            Nos do Ceu Pelé te desejamos um feliz ano novo, o fim de mais um ano se aproxima e, com ele, chega o momento de expressar nossa gratidão
+          </p>
+        </div>
+
+        <div class="campo-wrapper">
+          <div id="campo-gramado" class="campo-gramado" role="region" aria-label="Campo verde de futebol com o boneco dando tchau">
+            <div class="linha-meio-campo" aria-hidden="true"></div>
+            <div class="circulo-central" aria-hidden="true"></div>
+            <div class="area-esquerda" aria-hidden="true"></div>
+            <div class="area-direita" aria-hidden="true"></div>
+            <div class="trave trave-esquerda" aria-hidden="true"></div>
+            <div class="trave trave-direita" aria-hidden="true"></div>
+
+            <div id="status-campo" class="status-pill" aria-live="polite">
+              👋 feliz ANO NOVO!!!!
+            </div>
+
+            <div id="boneco-tchau" class="boneco-tchau" aria-label="Boneco estilo Pelé parado no campo com a mão esquerda levantada acima da cabeça acenando">
+              <span class="tag-rei-pele">👑 REI PELÉ</span>
+
+              <svg id="boneco-tchau-svg" class="boneco-tchau-svg" viewBox="0 0 180 205" role="img" aria-label="Boneco do Pelé com camisa amarela e calção azul com a mão esquerda levantada acima da cabeça acenando">
+                <ellipse cx="90" cy="188" rx="44" ry="8" fill="rgba(255, 255, 255, 0.28)" stroke="rgba(255, 255, 255, 0.55)" stroke-width="1.5" />
+
+                <g id="pernas-paradas">
+                  <rect x="67" y="138" width="16" height="14" rx="4" fill="#6d3b24" />
+                  <rect x="97" y="138" width="16" height="14" rx="4" fill="#6d3b24" />
+                  <rect x="66" y="150" width="18" height="24" rx="3" fill="#ffffff" />
+                  <rect x="96" y="150" width="18" height="24" rx="3" fill="#ffffff" />
+                  <rect x="66" y="154" width="18" height="4" fill="#15803d" />
+                  <rect x="66" y="158" width="18" height="3" fill="#ffd400" />
+                  <rect x="96" y="154" width="18" height="4" fill="#15803d" />
+                  <rect x="96" y="158" width="18" height="3" fill="#ffd400" />
+                  <path d="M64 174 L84 174 L86 184 C86 186, 84 187, 81 187 L63 187 C61 187, 60 185, 61 182 Z" fill="#18181b" />
+                  <path d="M96 174 L116 174 L119 182 C120 185, 119 187, 117 187 L99 187 C96 187, 94 186, 94 184 Z" fill="#18181b" />
+                </g>
+
+                <g id="tronco-parado">
+                  <path d="M58 114 L122 114 L124 139 L94 139 L90 127 L86 139 L56 139 Z" fill="#5da9dd" stroke="#3d87bd" stroke-width="1.5" />
+                  <path d="M58 84 C58 80, 122 80, 122 84 L126 115 L54 115 Z" fill="#ffd400" stroke="#d4a700" stroke-width="1.5" />
+                  <polygon points="78,82 90,93 102,82" fill="#15803d" />
+                  <polygon points="83,82 90,89 97,82" fill="#ffd400" />
+                  <rect x="55" y="106" width="11" height="7" rx="2" fill="#15803d" />
+                  <rect x="114" y="106" width="11" height="7" rx="2" fill="#15803d" />
+                </g>
+
+                <g id="braco-tchau-esq" class="braco-tchau braco-tchau--esq-cima">
+                  <path d="M119 86 L134 62 L130 22 L120 23 L123 58 L113 80 Z" fill="#6d3b24" />
+                  <circle cx="125" cy="18" r="7.5" fill="#6d3b24" />
+                  <rect x="117" y="9" width="3" height="7" rx="1.5" fill="#6d3b24" />
+                  <rect x="121" y="7" width="3" height="8" rx="1.5" fill="#6d3b24" />
+                  <rect x="125" y="7" width="3" height="8" rx="1.5" fill="#6d3b24" />
+                  <rect x="129" y="9" width="3" height="7" rx="1.5" fill="#6d3b24" />
+                </g>
+
+                <g id="braco-tchau-dir" class="braco-tchau braco-tchau--dir">
+                  <path d="M57 86 L43 103 L47 124 L57 123 L56 106 L63 94 Z" fill="#6d3b24" />
+                  <circle cx="51" cy="127" r="7.5" fill="#6d3b24" />
+                  <rect x="44" y="122" width="3" height="7" rx="1.5" fill="#6d3b24" />
+                  <rect x="48" y="120" width="3" height="8" rx="1.5" fill="#6d3b24" />
+                  <rect x="52" y="120" width="3" height="8" rx="1.5" fill="#6d3b24" />
+                  <rect x="56" y="122" width="3" height="7" rx="1.5" fill="#6d3b24" />
+                </g>
+
+                <g id="cabeca-parada">
+                  <rect x="81" y="75" width="18" height="9" rx="3" fill="#542c1a" />
+                  <circle cx="44" cy="54" r="7" fill="#6d3b24" />
+                  <circle cx="136" cy="54" r="7" fill="#6d3b24" />
+                  <rect x="46" y="20" width="88" height="60" rx="26" fill="#6d3b24" />
+                  <path d="M48 36 C48 16, 132 16, 132 36 C126 27, 112 24, 90 24 C68 24, 54 27, 48 36 Z" fill="#231f20" />
+                  <circle cx="56" cy="26" r="6.5" fill="#231f20" />
+                  <circle cx="69" cy="21" r="7.5" fill="#231f20" />
+                  <circle cx="83" cy="19" r="8" fill="#231f20" />
+                  <circle cx="97" cy="19" r="8" fill="#231f20" />
+                  <circle cx="111" cy="21" r="7.5" fill="#231f20" />
+                  <circle cx="124" cy="26" r="6.5" fill="#231f20" />
+                  <path d="M62 43 Q71 39 80 43" stroke="#18181b" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                  <path d="M100 43 Q109 39 118 43" stroke="#18181b" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                  <circle cx="71" cy="54" r="9" fill="#090d16" />
+                  <circle cx="68" cy="51" r="2.8" fill="#ffffff" />
+                  <circle cx="109" cy="54" r="9" fill="#090d16" />
+                  <circle cx="106" cy="51" r="2.8" fill="#ffffff" />
+                  <path d="M90 54 L87 63 L92 64" stroke="#542c1a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              </svg>
+              <div class="sombra-gramado" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AS 4 CORES BASE DO CEU REI PELÉ E SEUS SIGNIFICADOS -->
+    <section id="cores-ceu" class="cores-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">🎨 Identidade do CEU</span>
+          <h2>As 4 Cores que Guiam o CEU Rei Pelé</h2>
+          <p>Cada cor representa um pilar essencial da vivência comunitária, educacional e cultural.</p>
+        </div>
+
+        <div class="cores-grid">
+          <article class="cor-card cor-amarelo">
+            <div class="cor-swatch" aria-hidden="true"></div>
+            <span class="cor-nome">Amarelo</span>
+            <h3>Pertencer</h3>
+            <p>
+              Representa o vínculo com o território, o orgulho da comunidade e o sentimento de fazer parte
+              de um espaço construído para todos os moradores.
+            </p>
+          </article>
+
+          <article class="cor-card cor-azul">
+            <div class="cor-swatch" aria-hidden="true"></div>
+            <span class="cor-nome">Azul</span>
+            <h3>Acolher</h3>
+            <p>
+              Simboliza escuta, cuidado, respeito e abertura de portas para crianças, jovens, adultos
+              e idosos em cada encontro diário.
+            </p>
+          </article>
+
+          <article class="cor-card cor-verde">
+            <div class="cor-swatch" aria-hidden="true"></div>
+            <span class="cor-nome">Verde</span>
+            <h3>Acessar</h3>
+            <p>
+              Traduz a ampliação de oportunidades reais à educação pública de qualidade, ao esporte,
+              à cultura, ao lazer e à inovação.
+            </p>
+          </article>
+
+          <article class="cor-card cor-laranja">
+            <div class="cor-swatch" aria-hidden="true"></div>
+            <span class="cor-nome">Laranja</span>
+            <h3>Protagonizar</h3>
+            <p>
+              Inspira cada estudante e cidadão a ocupar o centro da própria história, criando projetos,
+              liderando ideias e transformando o futuro.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRIA DO CEU REI PELÉ -->
+    <section id="historia-ceu" class="historia-section">
+      <div class="container historia-grid">
+        <div class="historia-texto">
+          <span class="section-tag">🏛️ Memória e historia </span>
+          <h2>História do CEU Rei Pelé</h2>
+          <p>
+            O <strong>CEU Rei Pelé</strong> nasceu para ampliar o acesso a equipamentos públicos integrados
+            de educação, esporte, cultura e cidadania na Zona Leste de São Paulo, no bairro do Jardim
+            Santa Maria, homenageando o maior ícone da história do futebol mundial: Pelé, o Rei.
+          </p>
+          <p>
+            Inaugurado em abril de 2025 como o 59.º Centro Educacional Unificado da capital paulista — e
+            marcado por soluções modernas e sustentáveis —, o espaço reúne salas de aula, áreas esportivas,
+            espaços culturais e iniciativas tecnológicas que aproximam famílias e fortalecem o bairro.
+          </p>
+          <p>
+            Neste <strong>Ano Novo</strong>, celebramos tudo o que já foi semeado e renovamos o compromisso
+            de fazer do CEU Rei Pelé um lugar cada vez mais vivo, participativo e cheio de conquistas.
+          </p>
+        </div>
+
+        <div class="linha-do-tempo" aria-label="Marcos da história do CEU Rei Pelé">
+          <div class="marco-item">
+            <span class="marco-ano">Legado</span>
+            <h4>Homenagem ao Rei do Futebol</h4>
+            <p>O nome celebra a excelência, a alegria do jogo e a superação que inspiram gerações.</p>
+          </div>
+
+          <div class="marco-item">
+            <span class="marco-ano">Abril / 2025</span>
+            <h4>Inauguração na Zona Leste</h4>
+            <p>Entrega do 59.º CEU de São Paulo no Jardim Santa Maria, ampliando serviços à população.</p>
+          </div>
+
+          <div class="marco-item marco-item--qrcode">
+            <span class="marco-ano">Responda Aqui nosso questionario Ceu escuta!!!</span>
+            <h4>escane nosso QR Code</h4>
+            <div class="marco-qrcode-box">
+              <img
+                id="qrcode-img"
+                src="img/qrcode.png"
+                data-fallbacks="QR CODE.png.,qrcode-img/QR CODE.png,QR CODE.png,qrcode-img/qrcode.png,qrcode.png"
+                alt="QR Code - Responda Aqui!!!"
+                class="marco-qrcode-img"
+                onerror="tentarFallbackLogo(this)"
+              />
+            </div>
+            <p id="qrcode-aviso" class="qrcode-aviso" hidden>
+              Imagem do QR Code não encontrada. Coloque o arquivo <strong>QR CODE.png.png</strong> na pasta <strong>img/</strong> ou na mesma pasta do <strong>index.html</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <div class="footer-marca">
+        <p><strong>CEU Rei Pelé</strong> • Feliz Ano Novo! • Pertencer, Acolher, Acessar e Protagonizar.</p>
+      </div>
+
+      <div class="footer-acoes">
+        <a
+          href="mailto:Raquelfoxy19000@gmail.com"
+          class="gmail-pill"
+          aria-label="Enviar e-mail para Raquelfoxy19000@gmail.com"
+        >
+          <span class="gmail-icone" aria-hidden="true">✉</span>
+          <span class="gmail-texto">Raquelfoxy19000@gmail.com</span>
+        </a>
+        <a href="#topo" class="voltar-topo">→ programado por Raquel </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Renomeie o arquivo "script .js" para "script.js" -->
+  <script src="script.js"></script>
+</body>
+</html>

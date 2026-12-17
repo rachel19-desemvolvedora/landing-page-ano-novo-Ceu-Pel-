@@ -1,0 +1,651 @@
+/* VARIÁVEIS DE CORES E TEMA */ /* Inicia variáveis globais */
+:root { /* Seletor raiz para variáveis CSS */
+  --amarelo: #f5b700; /* Cor institucional Amarelo (Pertencer) */
+  --azul: #0066cc; /* Cor institucional Azul (Acolher) */
+  --verde: #128047; /* Cor institucional Verde (Acessar) */
+  --laranja: #f26419; /* Cor institucional Laranja (Protagonizar) */
+  --grama-claro: #2e9e44; /* Tom verde claro do relvado */
+  --grama-escuro: #217d34; /* Tom verde escuro do relvado */
+  --fundo-claro: #f8fafc; /* Fundo claro padrão */
+  --texto-escuro: #0f172a; /* Cor principal do texto */
+  --texto-suave: #475569; /* Cor secundária do texto */
+  --branco: #ffffff; /* Branco puro */
+  --sombra-suave: 0 10px 30px rgba(15, 23, 42, 0.08); /* Sombra padrão */
+  --raio-borda: 18px; /* Raio padrão de borda */
+} /* Fecha :root */
+
+.qrcode-aviso {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* RESET BÁSICO */ /* Inicia reset global */
+*, *::before, *::after { /* Seleciona todos os elementos e pseudo-elementos */
+  box-sizing: border-box; /* Inclui padding e border no tamanho total */
+  margin: 0; /* Remove margens padrão */
+  padding: 0; /* Remove preenchimentos padrão */
+} /* Fecha reset */
+
+html { /* Elemento raiz */
+  scroll-behavior: smooth; /* Rolagem suave entre secções */
+} /* Fecha html */
+
+body { /* Corpo da página */
+  font-family: 'Plus Jakarta Sans', sans-serif; /* Fonte padrão */
+  color: var(--texto-escuro); /* Cor padrão do texto */
+  background-color: var(--fundo-claro); /* Fundo geral */
+  line-height: 1.6; /* Espaçamento entre linhas */
+  overflow-x: hidden; /* Evita deslocamento horizontal */
+} /* Fecha body */
+
+h1, h2, h3, h4 { /* Títulos */
+  font-family: 'Montserrat', sans-serif; /* Fonte de destaque */
+  line-height: 1.2; /* Altura de linha dos títulos */
+} /* Fecha h1-h4 */
+
+.container { /* Contentor centralizador */
+  width: min(1160px, 92%); /* Largura máxima de 1160px */
+  margin: 0 auto; /* Centraliza horizontalmente */
+} /* Fecha .container */
+
+/* CABEÇALHO E LOGOS */ /* Inicia estilos do cabeçalho */
+.site-header { /* Cabeçalho superior */
+  position: sticky; /* Fixa no topo durante a rolagem */
+  top: 0; /* Posição superior zero */
+  z-index: 100; /* Acima de outros elementos */
+  background: rgba(255, 255, 255, 0.96); /* Fundo branco translúcido */
+  backdrop-filter: blur(8px); /* Desfoque suave atrás do cabeçalho */
+  border-bottom: 4px solid var(--azul); /* Borda inferior base */
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06); /* Sombra subtil */
+} /* Fecha .site-header */
+
+.site-header::after { /* Faixa multicolorida na base do cabeçalho */
+  content: ""; /* Conteúdo vazio para o pseudo-elemento */
+  display: block; /* Exibe como bloco */
+  height: 4px; /* Altura da faixa */
+  width: 100%; /* Largura total */
+  background: linear-gradient(90deg, var(--amarelo), var(--azul), var(--verde), var(--laranja)); /* Gradiente das 4 cores */
+} /* Fecha .site-header::after */
+
+.header-inner { /* Organização interna do cabeçalho */
+  display: flex; /* Flexbox */
+  align-items: center; /* Centraliza na vertical */
+  justify-content: space-between; /* Separa logos e menu */
+  gap: 16px; /* Espaçamento */
+  padding: 12px 0; /* Espaçamento vertical */
+  flex-wrap: wrap; /* Quebra linha em ecrãs estreitos */
+} /* Fecha .header-inner */
+
+.logos-bar { /* Faixa de logos */
+  display: flex; /* Flexbox */
+  align-items: center; /* Centraliza na vertical */
+  gap: 10px; /* Espaço entre cartões */
+  flex-wrap: wrap; /* Quebra linha se necessário */
+} /* Fecha .logos-bar */
+
+.logo-card { /* Cartão de logo */
+  display: flex; /* Flexbox */
+  align-items: center; /* Centraliza na vertical */
+  gap: 8px; /* Espaço entre imagem e texto */
+  background: #ffffff; /* Fundo branco */
+  border: 1px solid #e2e8f0; /* Borda cinza clara */
+  border-radius: 10px; /* Cantos arredondados */
+  padding: 6px 10px; /* Espaçamento interno */
+  min-height: 48px; /* Altura mínima uniforme para evitar salto visual */
+} /* Fecha .logo-card */
+
+.logo-card--dark { /* Cartão escuro para AvançaTech */
+  background: #0f172a; /* Fundo escuro */
+  border-color: #1e293b; /* Borda escura */
+} /* Fecha .logo-card--dark */
+
+.logo-card--dark .logo-label { /* Legenda no cartão escuro */
+  color: #f8fafc; /* Texto claro */
+} /* Fecha .logo-card--dark .logo-label */
+
+.logo-img { /* Imagem da logo */
+  height: 36px; /* Altura padrão */
+  width: auto; /* Mantém proporção */
+  object-fit: contain; /* Evita distorção */
+  display: block; /* Bloco */
+} /* Fecha .logo-img */
+
+.logo-img--oculta, .ocultar { /* Esconde imagem quando não encontrada em nenhum caminho */
+  display: none; /* Evita ícone de imagem partida */
+} /* Fecha .logo-img--oculta, .ocultar */
+
+.logo-label { /* Legenda textual da logo */
+  font-size: 0.75rem; /* Tamanho compacto */
+  font-weight: 700; /* Negrito */
+  color: var(--texto-escuro); /* Cor escura */
+  white-space: nowrap; /* Não quebra linha */
+} /* Fecha .logo-label */
+
+.main-nav { /* Menu de navegação */
+  display: flex; /* Flexbox */
+  align-items: center; /* Centraliza na vertical */
+  gap: 20px; /* Espaço entre ligações */
+} /* Fecha .main-nav */
+
+.main-nav a { /* Ligações do menu */
+  text-decoration: none; /* Remove sublinhado */
+  color: var(--texto-escuro); /* Cor do texto */
+  font-weight: 600; /* Seminegrito */
+  font-size: 0.92rem; /* Tamanho da fonte */
+  transition: color 0.2s ease; /* Transição suave */
+} /* Fecha .main-nav a */
+
+.main-nav a:hover { /* Hover nas ligações */
+  color: var(--azul); /* Destaque azul */
+} /* Fecha .main-nav a:hover */
+
+/* HERO SECTION DE ANO NOVO */ /* Inicia estilos da hero */
+.hero-section { /* Secção de abertura */
+  position: relative; /* Referência para o canvas */
+  background: linear-gradient(135deg, #071936 0%, #0d3b66 55%, #128047 100%); /* Gradiente comemorativo */
+  color: var(--branco); /* Texto branco */
+  padding: 88px 0 96px; /* Espaçamento vertical */
+  overflow: hidden; /* Recorta partículas excedentes */
+} /* Fecha .hero-section */
+
+.fogos-canvas { /* Canvas dos fogos */
+  position: absolute; /* Posicionamento absoluto */
+  inset: 0; /* Preenche toda a secção */
+  width: 100%; /* Largura total */
+  height: 100%; /* Altura total */
+  pointer-events: none; /* Não bloqueia cliques */
+} /* Fecha .fogos-canvas */
+
+.hero-content { /* Conteúdo da hero */
+  position: relative; /* Acima do canvas */
+  z-index: 2; /* Camada superior */
+  text-align: center; /* Centraliza textos */
+  max-width: 860px; /* Largura máxima */
+} /* Fecha .hero-content */
+
+.badge-ano-novo { /* Selo de Ano Novo */
+  display: inline-block; /* Bloco inline */
+  background: rgba(255, 255, 255, 0.14); /* Fundo translúcido */
+  border: 1px solid rgba(255, 255, 255, 0.28); /* Borda subtil */
+  padding: 6px 16px; /* Espaçamento interno */
+  border-radius: 999px; /* Formato pílula */
+  font-size: 0.88rem; /* Tamanho da fonte */
+  font-weight: 600; /* Seminegrito */
+  margin-bottom: 20px; /* Margem inferior */
+} /* Fecha .badge-ano-novo */
+
+.hero-title { /* Título principal */
+  font-size: clamp(2rem, 4.5vw, 3.35rem); /* Tamanho fluido */
+  font-weight: 800; /* Extra negrito */
+  margin-bottom: 20px; /* Margem inferior */
+} /* Fecha .hero-title */
+
+.destaque-amarelo { color: #ffd13b; } /* Destaque amarelo */
+.destaque-azul { color: #5ec2ff; } /* Destaque azul */
+.destaque-verde { color: #5ce69b; } /* Destaque verde */
+.destaque-laranja { color: #ff9254; } /* Destaque laranja */
+
+.hero-subtitle { /* Subtítulo da hero */
+  font-size: 1.08rem; /* Tamanho da fonte */
+  color: rgba(255, 255, 255, 0.92); /* Branco suave */
+  max-width: 720px; /* Largura máxima */
+  margin: 0 auto 30px; /* Centraliza e dá margem inferior */
+} /* Fecha .hero-subtitle */
+
+.hero-actions { /* Botões da hero */
+  display: flex; /* Flexbox */
+  justify-content: center; /* Centraliza */
+  gap: 14px; /* Espaço entre botões */
+  flex-wrap: wrap; /* Quebra linha em ecrãs pequenos */
+} /* Fecha .hero-actions */
+
+.btn { /* Estilo base de botão */
+  display: inline-flex; /* Flexbox */
+  align-items: center; /* Centraliza na vertical */
+  justify-content: center; /* Centraliza na horizontal */
+  padding: 13px 24px; /* Espaçamento interno */
+  border-radius: 12px; /* Cantos arredondados */
+  font-weight: 700; /* Negrito */
+  font-size: 0.96rem; /* Tamanho da fonte */
+  text-decoration: none; /* Remove sublinhado */
+  border: none; /* Sem borda */
+  cursor: pointer; /* Cursor de clique */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Transição suave */
+} /* Fecha .btn */
+
+.btn:hover { /* Hover do botão */
+  transform: translateY(-2px); /* Eleva ligeiramente */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); /* Sombra ao passar o rato */
+} /* Fecha .btn:hover */
+
+.btn-primary { /* Botão amarelo */
+  background: var(--amarelo); /* Cor amarela */
+  color: #111827; /* Texto escuro */
+} /* Fecha .btn-primary */
+
+.btn-secondary { /* Botão laranja */
+  background: var(--laranja); /* Cor laranja */
+  color: var(--branco); /* Texto branco */
+} /* Fecha .btn-secondary */
+
+/* CABEÇALHOS DAS SECÇÕES */ /* Inicia estilos dos cabeçalhos */
+.section-header { /* Cabeçalho padrão das secções */
+  text-align: center; /* Centraliza texto */
+  max-width: 720px; /* Largura máxima */
+  margin: 0 auto 42px; /* Centraliza e dá margem inferior */
+} /* Fecha .section-header */
+
+.section-tag { /* Etiqueta superior */
+  display: inline-block; /* Bloco inline */
+  font-size: 0.82rem; /* Tamanho pequeno */
+  font-weight: 700; /* Negrito */
+  text-transform: uppercase; /* Maiúsculas */
+  letter-spacing: 0.06em; /* Espaçamento entre letras */
+  color: var(--azul); /* Cor azul */
+  margin-bottom: 8px; /* Margem inferior */
+} /* Fecha .section-tag */
+
+.section-header h2 { /* Título da secção */
+  font-size: clamp(1.65rem, 3vw, 2.35rem); /* Tamanho responsivo */
+  margin-bottom: 12px; /* Margem inferior */
+} /* Fecha .section-header h2 */
+
+.section-header p { /* Descrição da secção */
+  color: var(--texto-suave); /* Cor cinza escuro */
+} /* Fecha .section-header p */
+
+/* CAMPO DE FUTEBOL E BONECO DANDO TCHAU */ /* Inicia estilos da secção do campo */
+.campo-section { /* Secção do campo */
+  padding: 80px 0; /* Espaçamento vertical */
+  background: var(--fundo-claro); /* Fundo claro limpo */
+} /* Fecha .campo-section */
+
+.campo-wrapper { /* Moldura do campo */
+  width: 100%; /* Garante largura completa sem deslocamento */
+  background: var(--branco); /* Fundo branco */
+  padding: 20px; /* Espaçamento interno */
+  border-radius: 24px; /* Cantos arredondados */
+  box-shadow: var(--sombra-suave); /* Sombra suave */
+} /* Fecha .campo-wrapper */
+
+.campo-gramado { /* Relvado verde contínuo */
+  position: relative; /* Referência para elementos internos */
+  width: 100%; /* Largura total */
+  height: 340px; /* Altura do campo */
+  border-radius: 18px; /* Cantos arredondados */
+  overflow: hidden; /* Mantém tudo dentro do campo */
+  border: 4px solid #ffffff; /* Linha branca externa */
+  background-color: var(--grama-claro); /* Base verde uniforme */
+  background-image: repeating-linear-gradient( /* Listras verdes alternadas */
+    90deg, /* Direção horizontal */
+    var(--grama-claro) 0px, /* Início faixa clara */
+    var(--grama-claro) 70px, /* Fim faixa clara */
+    var(--grama-escuro) 70px, /* Início faixa escura */
+    var(--grama-escuro) 140px /* Fim faixa escura */
+  ); /* Fecha gradiente */
+} /* Fecha .campo-gramado */
+
+.linha-meio-campo { /* Linha central */
+  position: absolute; /* Posicionamento absoluto */
+  top: 0; /* Topo */
+  bottom: 0; /* Base */
+  left: 50%; /* Centro horizontal */
+  width: 3px; /* Espessura */
+  background: rgba(255, 255, 255, 0.75); /* Branco semitransparente */
+  transform: translateX(-50%); /* Centraliza pela largura */
+} /* Fecha .linha-meio-campo */
+
+.circulo-central { /* Círculo central */
+  position: absolute; /* Posicionamento absoluto */
+  top: 50%; /* Centro vertical */
+  left: 50%; /* Centro horizontal */
+  width: 96px; /* Largura */
+  height: 96px; /* Altura */
+  border: 3px solid rgba(255, 255, 255, 0.75); /* Borda branca */
+  border-radius: 50%; /* Círculo */
+  transform: translate(-50%, -50%); /* Centraliza */
+} /* Fecha .circulo-central */
+
+.area-esquerda, .area-direita { /* Grandes áreas */
+  position: absolute; /* Posicionamento absoluto */
+  top: 50%; /* Centro vertical */
+  width: 82px; /* Largura */
+  height: 170px; /* Altura */
+  border: 3px solid rgba(255, 255, 255, 0.75); /* Borda branca */
+  transform: translateY(-50%); /* Centraliza na vertical */
+} /* Fecha áreas */
+
+.area-esquerda { /* Área esquerda */
+  left: 0; /* Esquerda */
+  border-left: none; /* Sem borda externa esquerda */
+} /* Fecha .area-esquerda */
+
+.area-direita { /* Área direita */
+  right: 0; /* Direita */
+  border-right: none; /* Sem borda externa direita */
+} /* Fecha .area-direita */
+
+.trave { /* Balizas */
+  position: absolute; /* Posicionamento absoluto */
+  top: 50%; /* Centro vertical */
+  width: 22px; /* Profundidade */
+  height: 76px; /* Altura */
+  border: 3px solid #ffffff; /* Borda branca */
+  background: rgba(255, 255, 255, 0.12); /* Fundo semitransparente */
+  transform: translateY(-50%); /* Centraliza na vertical */
+} /* Fecha .trave */
+
+.trave-esquerda { left: 0; border-left: none; } /* Baliza esquerda */
+.trave-direita { right: 0; border-right: none; } /* Baliza direita */
+
+.status-pill { /* Etiqueta de estado */
+  position: absolute; /* Posicionamento absoluto */
+  top: 14px; /* Distância do topo */
+  left: 14px; /* Distância da esquerda */
+  z-index: 5; /* Acima das linhas */
+  background: rgba(15, 23, 42, 0.82); /* Fundo escuro */
+  color: #ffffff; /* Texto branco */
+  padding: 6px 12px; /* Espaçamento interno */
+  border-radius: 999px; /* Formato pílula */
+  font-size: 0.8rem; /* Tamanho pequeno */
+  font-weight: 600; /* Seminegrito */
+} /* Fecha .status-pill */
+
+.boneco-tchau { /* Contentor fixo do boneco parado no campo */
+  position: absolute; /* Posicionado sobre o relvado */
+  left: 50%; /* Centraliza horizontalmente no campo */
+  bottom: 20px; /* Posiciona sobre o gramado */
+  transform: translateX(-50%); /* Mantém parado sem caminhar */
+  z-index: 10; /* Acima das linhas do relvado */
+  display: flex; /* Alinha tag, boneco e sombra */
+  flex-direction: column; /* Empilha na vertical */
+  align-items: center; /* Centraliza horizontalmente */
+} /* Fecha .boneco-tchau */
+
+.tag-rei-pele { /* Tag acima da cabeça do personagem */
+  display: inline-flex; /* Alinha ícone e texto */
+  align-items: center; /* Centraliza verticalmente */
+  gap: 5px; /* Espaço entre ícone e título */
+  padding: 4px 12px; /* Espaçamento compacto em formato pílula */
+  margin-bottom: 4px; /* Espaço até a cabeça do boneco */
+  border-radius: 999px; /* Bordas arredondadas */
+  background: rgba(15, 23, 42, 0.88); /* Fundo escuro legível sobre o relvado */
+  border: 1.5px solid #ffd400; /* Borda amarela de destaque */
+  color: #ffd400; /* Texto amarelo vibrante */
+  font-family: 'Montserrat', sans-serif; /* Fonte de destaque */
+  font-size: 0.72rem; /* Tamanho compacto */
+  font-weight: 800; /* Extra negrito */
+  letter-spacing: 0.06em; /* Espaçamento entre letras */
+  text-transform: uppercase; /* Maiúsculas */
+  white-space: nowrap; /* Evita quebra de linha */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); /* Sombra suave */
+} /* Fecha .tag-rei-pele */
+
+.boneco-tchau-svg { /* Desenho vetorial transparente do boneco */
+  width: 176px; /* Largura visível no relvado */
+  height: 200px; /* Altura proporcional */
+  overflow: visible; /* Permite o movimento livre das mãos */
+  display: block; /* Exibe como bloco sem fundo branco */
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25)); /* Destaque suave sobre a relva */
+} /* Fecha .boneco-tchau-svg */
+
+.braco-tchau { /* Base para os braços e mãos articulados */
+  transform-box: fill-box; /* Usa a própria caixa de cada braço como referência */
+} /* Fecha .braco-tchau */
+
+.braco-tchau--esq-cima { /* Mão esquerda erguida acima da cabeça a acenar */
+  transform-origin: 85% 92%; /* Pivô próximo ao ombro esquerdo */
+  animation: acenar-mao-esq-cima 0.65s ease-in-out infinite alternate; /* Oscila a mão esquerda erguida */
+} /* Fecha .braco-tchau--esq-cima */
+
+.braco-tchau--dir { /* Pivô no ombro direito para acenar */
+  transform-origin: top left; /* Rotação natural a partir do ombro */
+  animation: acenar-mao-dir 0.85s ease-in-out infinite alternate; /* Mexe apenas a mão/braço direito */
+} /* Fecha .braco-tchau--dir */
+
+@keyframes acenar-mao-esq-cima { /* Movimento de aceno com a mão esquerda acima da cabeça */
+  0% { transform: rotate(-14deg); } /* Inclina ligeiramente para a esquerda */
+  100% { transform: rotate(16deg); } /* Balança para a direita acima da cabeça */
+} /* Fecha @keyframes acenar-mao-esq-cima */
+
+@keyframes acenar-mao-dir { /* Oscilação de tchau da mão direita */
+  0% { transform: rotate(-8deg); } /* Posição inicial */
+  100% { transform: rotate(34deg); } /* Eleva a mão acenando */
+} /* Fecha @keyframes acenar-mao-dir */
+
+.sombra-gramado { /* Sombra oval suave sob o boneco no relvado */
+  width: 96px; /* Largura da sombra */
+  height: 13px; /* Altura da elipse */
+  border-radius: 50%; /* Formato oval */
+  background: rgba(9, 28, 14, 0.36); /* Sombra translúcida */
+  margin-top: -6px; /* Encosta sob a base */
+  pointer-events: none; /* Não bloqueia cliques */
+} /* Fecha .sombra-gramado */
+
+/* SECÇÃO DAS 4 CORES E SIGNIFICADOS */ /* Inicia estilos da secção de cores */
+.cores-section { /* Secção de cores */
+  padding: 80px 0; /* Espaçamento vertical */
+  background: #ffffff; /* Fundo branco */
+} /* Fecha .cores-section */
+
+.cores-grid { /* Grelha de 4 cartões */
+  display: grid; /* Grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Colunas responsivas */
+  gap: 22px; /* Espaço entre cartões */
+} /* Fecha .cores-grid */
+
+.cor-card { /* Cartão de cor */
+  background: var(--fundo-claro); /* Fundo claro */
+  border-radius: var(--raio-borda); /* Cantos arredondados */
+  padding: 26px 22px; /* Espaçamento interno */
+  box-shadow: var(--sombra-suave); /* Sombra suave */
+  border-top: 6px solid transparent; /* Borda superior colorida */
+  transition: transform 0.25s ease; /* Transição suave */
+} /* Fecha .cor-card */
+
+.cor-card:hover { transform: translateY(-5px); } /* Eleva ao passar o rato */
+
+.cor-swatch { /* Círculo indicador */
+  width: 42px; /* Largura */
+  height: 42px; /* Altura */
+  border-radius: 50%; /* Círculo */
+  margin-bottom: 14px; /* Margem inferior */
+} /* Fecha .cor-swatch */
+
+.cor-nome { /* Nome da cor */
+  display: block; /* Bloco */
+  font-size: 0.78rem; /* Tamanho pequeno */
+  font-weight: 700; /* Negrito */
+  text-transform: uppercase; /* Maiúsculas */
+  letter-spacing: 0.05em; /* Espaçamento entre letras */
+  margin-bottom: 4px; /* Margem inferior */
+} /* Fecha .cor-nome */
+
+.cor-card h3 { /* Significado da cor */
+  font-size: 1.35rem; /* Tamanho do título */
+  margin-bottom: 10px; /* Margem inferior */
+} /* Fecha .cor-card h3 */
+
+.cor-card p { /* Texto explicativo */
+  color: var(--texto-suave); /* Cor cinza escuro */
+  font-size: 0.95rem; /* Tamanho da fonte */
+} /* Fecha .cor-card p */
+
+.cor-amarelo { border-top-color: var(--amarelo); } /* Borda amarela */
+.cor-amarelo .cor-swatch { background: var(--amarelo); } /* Cor amarela */
+.cor-amarelo .cor-nome { color: #b48300; } /* Contraste legível */
+
+.cor-azul { border-top-color: var(--azul); } /* Borda azul */
+.cor-azul .cor-swatch { background: var(--azul); } /* Cor azul */
+.cor-azul .cor-nome { color: var(--azul); } /* Etiqueta azul */
+
+.cor-verde { border-top-color: var(--verde); } /* Borda verde */
+.cor-verde .cor-swatch { background: var(--verde); } /* Cor verde */
+.cor-verde .cor-nome { color: var(--verde); } /* Etiqueta verde */
+
+.cor-laranja { border-top-color: var(--laranja); } /* Borda laranja */
+.cor-laranja .cor-swatch { background: var(--laranja); } /* Cor laranja */
+.cor-laranja .cor-nome { color: var(--laranja); } /* Etiqueta laranja */
+
+/* SECÇÃO HISTÓRIA DO CEU REI PELÉ */ /* Inicia estilos da secção histórica */
+.historia-section { /* Secção histórica */
+  padding: 84px 0; /* Espaçamento vertical */
+} /* Fecha .historia-section */
+
+.historia-grid { /* Grelha de duas colunas */
+  display: grid; /* Grid layout */
+  grid-template-columns: 1.25fr 0.95fr; /* Proporção das colunas */
+  gap: 36px; /* Espaço entre colunas */
+  align-items: start; /* Alinha no topo */
+} /* Fecha .historia-grid */
+
+.historia-texto h2 { /* Título da história */
+  font-size: clamp(1.65rem, 3vw, 2.3rem); /* Tamanho responsivo */
+  margin-bottom: 16px; /* Margem inferior */
+} /* Fecha .historia-texto h2 */
+
+.historia-texto p { /* Parágrafos da história */
+  color: var(--texto-suave); /* Cor cinza escuro */
+  margin-bottom: 14px; /* Margem inferior */
+} /* Fecha .historia-texto p */
+
+.linha-do-tempo { /* Coluna de marcos */
+  display: flex; /* Flexbox */
+  flex-direction: column; /* Em coluna */
+  gap: 16px; /* Espaço entre marcos */
+} /* Fecha .linha-do-tempo */
+
+.marco-item { /* Cartão de marco */
+  background: var(--branco); /* Fundo branco */
+  padding: 20px; /* Espaçamento interno */
+  border-radius: 16px; /* Cantos arredondados */
+  border-left: 5px solid var(--azul); /* Borda esquerda azul */
+  box-shadow: var(--sombra-suave); /* Sombra suave */
+} /* Fecha .marco-item */
+
+.marco-item:nth-child(2) { border-left-color: var(--verde); } /* Segundo marco verde */
+.marco-item--qrcode { border-left-color: var(--laranja); } /* Cartão do QR code com borda laranja */
+
+.marco-ano { /* Etiqueta do marco */
+  font-size: 0.78rem; /* Tamanho pequeno */
+  font-weight: 700; /* Negrito */
+  text-transform: uppercase; /* Maiúsculas */
+  color: var(--azul); /* Cor azul */
+} /* Fecha .marco-ano */
+
+.marco-item h4 { /* Título do marco */
+  font-size: 1.08rem; /* Tamanho da fonte */
+  margin: 4px 0 6px; /* Espaçamento vertical */
+} /* Fecha .marco-item h4 */
+
+.marco-item p { /* Descrição do marco */
+  font-size: 0.92rem; /* Tamanho pequeno */
+  color: var(--texto-suave); /* Cor cinza escuro */
+} /* Fecha .marco-item p */
+
+.marco-qrcode-box { /* Contentor centralizado do QR Code */
+  display: flex; /* Flexbox */
+  justify-content: center; /* Centraliza na horizontal */
+  margin-top: 10px; /* Espaço abaixo do título */
+} /* Fecha .marco-qrcode-box */
+
+.marco-qrcode-img { /* Imagem do QR Code carregada de img/ */
+  display: block; /* Exibe como bloco */
+  width: 210px; /* Largura equilibrada no cartão */
+  height: 210px; /* Altura quadrada proporcional */
+  object-fit: contain; /* Garante visualização completa sem corte */
+  border-radius: 14px; /* Cantos arredondados */
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); /* Sombra subtil */
+} /* Fecha .marco-qrcode-img */
+
+/* RODAPÉ */ /* Inicia os estilos do rodapé */
+.site-footer { /* Fundo e espaçamento geral do rodapé */
+  background: #0f172a; /* Fundo escuro principal */
+  color: #e2e8f0; /* Cor clara para textos do rodapé */
+  padding: 28px 0; /* Espaçamento interno em cima e embaixo */
+} /* Fecha .site-footer */
+
+.footer-inner { /* Organiza os blocos internos do rodapé */
+  display: flex; /* Ativa layout flexível */
+  align-items: center; /* Alinha itens verticalmente ao centro */
+  justify-content: space-between; /* Distribui marca à esquerda e ações à direita */
+  gap: 18px; /* Espaçamento entre os blocos */
+  flex-wrap: wrap; /* Permite quebra de linha em ecrãs menores */
+} /* Fecha .footer-inner */
+
+.footer-marca { /* Contentor da logo e do texto institucional */
+  display: flex; /* Alinha logo e texto lado a lado */
+  align-items: center; /* Centraliza verticalmente */
+  gap: 12px; /* Espaço entre a logo e o parágrafo */
+  flex-wrap: wrap; /* Quebra linha se o ecrã for estreito */
+} /* Fecha .footer-marca */
+
+.footer-logo { /* Estilo da logo dentro do rodapé */
+  height: 38px; /* Altura controlada para o rodapé */
+  width: auto; /* Mantém a proporção original da imagem */
+  object-fit: contain; /* Evita cortes ou distorção */
+  background: #ffffff; /* Fundo branco para dar contraste à logo */
+  padding: 4px 8px; /* Respiro interno ao redor da logo */
+  border-radius: 8px; /* Cantos ligeiramente arredondados */
+  display: block; /* Evita espaços extra de linha */
+} /* Fecha .footer-logo */
+
+.footer-acoes { /* Contentor do Gmail e da ligação de voltar ao topo */
+  display: flex; /* Alinha os itens na horizontal */
+  align-items: center; /* Centraliza verticalmente */
+  gap: 14px; /* Espaço entre a pílula de e-mail e a ligação */
+  flex-wrap: wrap; /* Quebra linha em ecrãs pequenos */
+} /* Fecha .footer-acoes */
+
+.gmail-pill { /* Pílula escura com borda e texto amarelos */
+  display: inline-flex; /* Mantém ícone e e-mail alinhados na mesma linha */
+  align-items: center; /* Centraliza verticalmente */
+  gap: 10px; /* Espaço entre o envelope e o endereço */
+  padding: 10px 20px; /* Espaçamento interno amplo em formato pílula */
+  border-radius: 999px; /* Bordas totalmente arredondadas */
+  background: #1a202c; /* Fundo escuro discreto */
+  border: 1.5px solid #e6b800; /* Borda dourada/amarela subtil */
+  text-decoration: none; /* Remove sublinhado padrão de ligação */
+  box-shadow: 0 0 18px rgba(255, 212, 0, 0.14); /* Brilho suave amarelado ao redor */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; /* Transição suave */
+} /* Fecha .gmail-pill */
+
+.gmail-pill:hover { /* Efeito ao passar o rato sobre o e-mail */
+  transform: translateY(-2px); /* Eleva ligeiramente a pílula */
+  border-color: #fff200; /* Intensifica a cor amarela da borda */
+  box-shadow: 0 0 24px rgba(255, 212, 0, 0.28); /* Aumenta o brilho suave */
+} /* Fecha .gmail-pill:hover */
+
+.gmail-icone { /* Ícone de envelope amarelo */
+  color: #ffd400; /* Cor amarela vibrante */
+  font-size: 1.05rem; /* Tamanho do ícone */
+  line-height: 1; /* Alinhamento vertical preciso */
+} /* Fecha .gmail-icone */
+
+.gmail-texto { /* Texto do endereço de Gmail */
+  color: #ffd400; /* Mesma tonalidade amarela da referência */
+  font-weight: 700; /* Destaque em negrito */
+  font-size: 0.95rem; /* Tamanho legível e equilibrado */
+  letter-spacing: 0.01em; /* Leve espaçamento entre caracteres */
+} /* Fecha .gmail-texto */
+
+.voltar-topo { /* Ligação para o topo */
+  color: var(--amarelo); /* Cor amarela */
+  text-decoration: none; /* Remove sublinhado */
+  font-weight: 700; /* Negrito */
+} /* Fecha .voltar-topo */
+
+/* RESPONSIVIDADE */ /* Inicia regras responsivas */
+@media (max-width: 860px) { /* Ecrãs até 860px */
+  .historia-grid { grid-template-columns: 1fr; } /* Coluna única */
+  .campo-gramado { height: 290px; } /* Altura reduzida do campo */
+  .tag-rei-pele { font-size: 0.65rem; padding: 3px 10px; } /* Ajusta a tag no telemóvel */
+  .boneco-tchau-svg { width: 140px; height: 160px; } /* Ajusta o tamanho do boneco no telemóvel */
+  .sombra-gramado { width: 78px; height: 10px; } /* Ajusta a sombra no telemóvel */
+  .marco-qrcode-img { width: 175px; height: 175px; } /* Ajusta o tamanho do QR code no telemóvel */
+} /* Fecha media query */
